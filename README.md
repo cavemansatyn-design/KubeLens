@@ -8,7 +8,6 @@ Instead of returning only pass/fail results, KubeLens produces structured decisi
 
 It works without a cluster (local YAML) and can also retrieve Pods from a live Kubernetes API.
 
-![KubeLens web interface showing Pod analysis results](docs/screenshot.png)
 
 ---
 

@@ -1,0 +1,29 @@
+apiVersion: kubelens.dev/v1alpha1
+kind: Policy
+metadata:
+  name: basic-pod-policy
+spec:
+  checks:
+    - name: container-count
+      description: Pods should not contain more than five containers.
+      expression: object.spec.containers.size() <= 5
+      severity: warning
+      message: Pod has too many containers.
+
+    - name: no-host-network
+      description: Pods should not use the host network.
+      expression: object.spec.hostNetwork != true
+      severity: error
+      message: Pods must not use host networking.
+
+    - name: non-root
+      description: Pods should explicitly require non-root execution.
+      expression: object.spec.securityContext.runAsNonRoot == true
+      severity: error
+      message: Pod must set spec.securityContext.runAsNonRoot=true.
+
+    - name: required-resource-limits
+      description: Every container should define resource limits.
+      expression: object.spec.containers.all(c, has(c.resources.limits) && has(c.resources.limits.cpu) && has(c.resources.limits.memory))
+      severity: warning
+      message: All containers should define CPU and memory limits.

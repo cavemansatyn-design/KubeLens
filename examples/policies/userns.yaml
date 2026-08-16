@@ -1,0 +1,23 @@
+apiVersion: kubelens.dev/v1alpha1
+kind: Policy
+metadata:
+  name: userns-policy
+spec:
+  checks:
+    - name: user-namespace-enabled
+      description: Workloads should opt into user namespaces where supported.
+      expression: object.spec.hostUsers == false
+      severity: warning
+      message: Consider setting spec.hostUsers=false.
+
+    - name: no-host-network-with-userns
+      description: User namespaces cannot be combined with host networking.
+      expression: !(object.spec.hostUsers == false && object.spec.hostNetwork == true)
+      severity: error
+      message: hostUsers=false is incompatible with hostNetwork=true.
+
+    - name: seccomp-runtime-default
+      description: Pods should use a restricted seccomp profile.
+      expression: has(object.spec.securityContext.seccompProfile) && object.spec.securityContext.seccompProfile.type == "RuntimeDefault"
+      severity: warning
+      message: Set seccompProfile.type=RuntimeDefault at the Pod level.

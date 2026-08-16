@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KubeLens — Pod Analysis</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">KL</span>
+        <div>
+          <h1>KubeLens</h1>
+          <p>Kubernetes Pod diagnostics and policy analysis</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-secondary" id="load-insecure">Load insecure example</button>
+        <button type="button" class="btn btn-secondary" id="load-secure">Load secure example</button>
+        <button type="button" class="btn btn-primary" id="analyze-btn">Analyze Pod</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="layout">
+    <section class="panel" aria-labelledby="input-heading">
+      <div class="panel-head">
+        <h2 id="input-heading">Pod manifest</h2>
+        <label class="checkbox">
+          <input type="checkbox" id="include-policy" checked>
+          <span>Include sample CEL policy</span>
+        </label>
+      </div>
+      <label class="sr-only" for="manifest">Pod YAML</label>
+      <textarea id="manifest" spellcheck="false" aria-describedby="manifest-help"></textarea>
+      <p id="manifest-help" class="help">Paste a Kubernetes Pod YAML manifest. Analysis runs locally in your browser session via the KubeLens API.</p>
+
+      <details class="policy-block">
+        <summary>CEL policy (optional)</summary>
+        <label class="sr-only" for="policy">Policy YAML</label>
+        <textarea id="policy" spellcheck="false"></textarea>
+      </details>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-heading" aria-live="polite">
+      <div class="panel-head">
+        <h2 id="results-heading">Analysis results</h2>
+        <span class="status-pill" id="status-pill">Waiting for input</span>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <p>Run analysis to see health, security, and policy findings with structured explanations.</p>
+      </div>
+
+      <div id="results" class="results hidden">
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <div class="resource-card" id="resource-card"></div>
+
+        <div class="filters" role="tablist" aria-label="Filter checks">
+          <button type="button" class="filter active" data-filter="all">All</button>
+          <button type="button" class="filter" data-filter="health">Health</button>
+          <button type="button" class="filter" data-filter="security">Security</button>
+          <button type="button" class="filter" data-filter="policy">Policy</button>
+        </div>
+
+        <div id="checks" class="checks"></div>
+      </div>
+
+      <div id="error-box" class="error-box hidden" role="alert"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Deterministic analysis only. KubeLens does not mutate clusters or use AI for security decisions.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
